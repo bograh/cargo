@@ -19,7 +19,7 @@ COPY . .
 COPY --from=web /app/internal/webui/dist ./internal/webui/dist
 RUN CGO_ENABLED=0 go build -o /bin/cargod ./cmd/server
 
-FROM alpine:3.21@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 # docker-cli-buildx provides the BuildKit builder nixpacks requires (its
 # generated Dockerfiles use cache mounts); without it nixpacks builds fail and
 # plain Dockerfile builds fall back to the deprecated legacy builder.
